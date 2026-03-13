@@ -92,7 +92,6 @@ class Reviewer:
             return ReviewResult(
                 change_profile=profile,
                 confidence=compute_confidence(profile),
-                passed=True,
             )
 
         # 2. Compute confidence score (P9)
@@ -117,14 +116,11 @@ class Reviewer:
             findings.extend(self._check_completeness(profile))
             findings.extend(self._check_security_patterns(profile))
 
-        passed = not any(f.severity == ReviewSeverity.BLOCKER for f in findings)
-
         return ReviewResult(
             findings=findings,
             confidence=confidence,
             change_profile=profile,
             review_depth=review_depth,
-            passed=passed,
         )
 
     def _build_change_profile(self) -> ChangeProfile:
