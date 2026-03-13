@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh auth:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(pip install:*)",
+      "Bash(PYTHONPATH=src python -m pytest tests/test_input_enhancer.py -v 2>&1)",
+      "Bash(PYTHONPATH=src python -m pytest tests/ -v 2>&1)",
+      "Bash(PYTHONPATH=src python -m pytest tests/test_context_injector.py -v 2>&1)",
+      "Bash(PYTHONPATH=src python -m pytest tests/test_confidence.py tests/test_reviewer.py -v 2>&1)"
+    ]
+  }
+}

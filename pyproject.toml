@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codecradle"
+version = "0.1.0"
+description = "Self-improving harness for Claude Code — 12 pillars of intelligent development"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "leann",
+    "kuzu",
+    "llama-index",
+    "llama-index-readers-file",
+    "tree-sitter",
+    "jina-embeddings",
+    "httpx",
+    "pydantic>=2.0",
+    "click",
+    "rich",
+    "gitpython",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+]
+
+[project.scripts]
+codecradle = "codecradle.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codecradle"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
